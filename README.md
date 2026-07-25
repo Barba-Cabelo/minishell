@@ -155,3 +155,13 @@ create git Remote Repo to github
 git remote add github git@github.com:Barba-Cabelo/minishell.git
 check all remote repos
 git remote -v
+
+to pull in 42 Heilbronn from github
+git pull github master
+
+and after it you just can
+git push
+to push it to the intra
+
+and after finished something in 42 Heilbronn
+git push github master (or to the branch you want)
