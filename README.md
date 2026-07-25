@@ -100,7 +100,7 @@ make re
 
 To test, you can use below options:
 ```bash
-./push_swap $(shuf -i 0-2000 -n 11 | awk '{print $1-1000}')
+./minishell XXX
 ```
 
 <!-- You also can have this site generating random numbers for you:

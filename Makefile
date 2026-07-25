@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+         #
+#    By: mbehrle <mbehrle@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/07/22 17:07:14 by cjunger-          #+#    #+#              #
-#    Updated: 2026/07/22 17:11:29 by cjunger-         ###   ########.fr        #
+#    Updated: 2026/07/25 11:15:57 by mbehrle          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,7 +30,7 @@ $(LIBFT_NAME):
 $(NAME): $(OBJECTS)  $(LIBFT_NAME)
 		$(CC) $(FLAGS) $(OBJECTS) $(LIBFT_NAME) -o $(NAME)
 
-%.o: %.c push_swap.h
+%.o: %.c minishell.h
 		$(CC) $(FLAGS) -I . -I./libft/ -c $< -o $@
 
 clean:
