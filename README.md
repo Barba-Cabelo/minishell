@@ -150,3 +150,8 @@ We used the following refferences to develop this project:
 - Markdown Cheat Sheet - https://www.markdownguide.org/cheat-sheet/ .
 - We used IA to help us testing all possible scenarios, and to help understanding some of errors we faced during coding.
 - We also asked some peers for help with the logic and troubleshooting errors.
+
+create git Remote Repo to github
+git remote add github git@github.com:Barba-Cabelo/minishell.git
+check all remote repos
+git remote -v
