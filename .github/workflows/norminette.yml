@@ -19,7 +19,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install Norminette
-        run: pip install Norminette
+        run: pip install norminette
 
       - name: Run norminette
         run: |
