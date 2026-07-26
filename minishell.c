@@ -6,7 +6,7 @@
 /*   By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 17:11:47 by cjunger-          #+#    #+#             */
-/*   Updated: 2026/07/25 11:37:16 by cjunger-         ###   ########.fr       */
+/*   Updated: 2026/07/26 17:31:18 by cjunger-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 int	main(int argc, char **argv)
 {
-
 	(void)argc;
 	(void)argv;
 	return (0);
