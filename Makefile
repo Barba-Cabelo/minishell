@@ -3,16 +3,18 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mbehrle <mbehrle@student.42.fr>            +#+  +:+       +#+         #
+#    By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/07/22 17:07:14 by cjunger-          #+#    #+#              #
-#    Updated: 2026/07/25 11:15:57 by mbehrle          ###   ########.fr        #
+#    Updated: 2026/08/06 22:25:41 by cjunger-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME := minishell
 
 SOURCES = 	minishell.c \
+			tokenizer.c \
+			token_utils.c \
 
 OBJECTS = $(SOURCES:.c=.o)
 

@@ -6,7 +6,7 @@
 /*   By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/06 21:40:37 by cjunger-          #+#    #+#             */
-/*   Updated: 2026/08/06 21:43:23 by cjunger-         ###   ########.fr       */
+/*   Updated: 2026/08/06 22:27:22 by cjunger-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,10 +49,39 @@ static t_token_type	read_operator(char const *s, int *i)
 			(*i) = (*i) + 2;
 			return (TOKEN_AND);
 		}
-		return (syntax_error_token('&'));
+		// return (syntax_error_token('&'));
+		return ;
 	}
-	(*i)++;
-	return (TOKEN_REDIR_OUT);
+	if (s[*i] == '|')
+	{
+		if (s[*i + 1] == '|')
+		{
+			(*i) = (*i) + 2;
+			return (TOKEN_OR);
+		}
+		(*i)++;
+		return (TOKEN_PIPE);
+	}
+	if (s[*i] == '<')
+	{
+		if (s[*i + 1] == '<')
+		{
+			(*i) = (*i) + 2;
+			return (TOKEN_HEREDOC);
+		}
+		(*i)++;
+		return (TOKEN_REDIR_IN);
+	}
+	if (s[*i] == '>')
+	{
+		if (s[*i + 1] == '>')
+		{
+			(*i) = (*i) + 2;
+			return (TOKEN_APPEND);
+		}
+		(*i)++;
+		return (TOKEN_REDIR_OUT);
+	}
 }
 
 t_token	*tokeneize(char const *s)
@@ -70,8 +99,9 @@ t_token	*tokeneize(char const *s)
 		else if (is_operator(s[i]))
 		{
 			type = read_operator(s, &i);
-			if (type == TOKEN_ERROR)
+			if (type == TOKEN_ERROR) // also needs to free the tokens;
 				return (NULL);
+			add_token(&tokens, NULL, type);
 		}
 	}
 	return (0);

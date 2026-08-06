@@ -6,7 +6,7 @@
 /*   By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 17:11:59 by cjunger-          #+#    #+#             */
-/*   Updated: 2026/08/06 21:27:08 by cjunger-         ###   ########.fr       */
+/*   Updated: 2026/08/06 22:26:11 by cjunger-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,9 @@ typedef struct s_token
 	char			*value;
 	t_token_type	type;
 	struct s_token	*next;
-}					t_toke;
+}					t_token;
+
+t_token				syntax_error_token(char c);
+void				add_token(t_token **tokens, char *value, t_token_type type);
 
 #endif
