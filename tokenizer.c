@@ -6,7 +6,7 @@
 /*   By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/06 21:40:37 by cjunger-          #+#    #+#             */
-/*   Updated: 2026/08/07 19:59:13 by cjunger-         ###   ########.fr       */
+/*   Updated: 2026/08/07 22:32:24 by cjunger-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ static int	is_operator(char c)
 	return (result);
 }
 
+// check how to fix
 static t_token_type	read_operator(char const *s, int *i)
 {
 	if (s[*i] == '(')
@@ -48,7 +49,7 @@ static t_token_type	read_operator(char const *s, int *i)
 			(*i) = (*i) + 2;
 			return (TOKEN_AND);
 		}
-		syntax_error_token('&');
+		return (syntax_error_token('&'));
 	}
 	else if (s[*i] == '|')
 	{
@@ -80,7 +81,7 @@ static t_token_type	read_operator(char const *s, int *i)
 		(*i)++;
 		return (TOKEN_REDIR_OUT);
 	}
-	return (TOKEN_OK);
+	return (1);
 }
 
 // also needs to free the tokens;
@@ -101,8 +102,13 @@ t_token	*tokeneize(char const *s)
 			type = read_operator(s, &i);
 			if (type == TOKEN_ERROR)
 				return (NULL);
-			add_token(&tokens, NULL, type);
+			// add_token(&tokens, NULL, type);
+		}
+		else
+		{
+			read_word(s, &i);
+			// add_token(&tokens, read_word(s, &i), TOKEN_WORD);
 		}
 	}
-	return (0);
+	return (tokens);
 }

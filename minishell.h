@@ -6,7 +6,7 @@
 /*   By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 17:11:59 by cjunger-          #+#    #+#             */
-/*   Updated: 2026/08/07 19:58:52 by cjunger-         ###   ########.fr       */
+/*   Updated: 2026/08/07 22:05:50 by cjunger-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,7 @@ typedef enum e_token_type
 	TOKEN_OR,
 	TOKEN_PAREN_OPEN,
 	TOKEN_PAREN_CLOSE,
-	TOKEN_ERROR,
-	TOKEN_OK
+	TOKEN_ERROR
 }					t_token_type;
 
 typedef struct s_token
