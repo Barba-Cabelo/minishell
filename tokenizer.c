@@ -6,7 +6,7 @@
 /*   By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/06 21:40:37 by cjunger-          #+#    #+#             */
-/*   Updated: 2026/08/06 22:27:22 by cjunger-         ###   ########.fr       */
+/*   Updated: 2026/08/07 19:59:13 by cjunger-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@ static int	is_operator(char c)
 	return (result);
 }
 
-// continue function
 static t_token_type	read_operator(char const *s, int *i)
 {
 	if (s[*i] == '(')
@@ -37,22 +36,21 @@ static t_token_type	read_operator(char const *s, int *i)
 		(*i)++;
 		return (TOKEN_PAREN_OPEN);
 	}
-	if (s[*i] == ')')
+	else if (s[*i] == ')')
 	{
 		(*i)++;
 		return (TOKEN_PAREN_CLOSE);
 	}
-	if (s[*i] == '&')
+	else if (s[*i] == '&')
 	{
 		if (s[*i + 1] == '&')
 		{
 			(*i) = (*i) + 2;
 			return (TOKEN_AND);
 		}
-		// return (syntax_error_token('&'));
-		return ;
+		syntax_error_token('&');
 	}
-	if (s[*i] == '|')
+	else if (s[*i] == '|')
 	{
 		if (s[*i + 1] == '|')
 		{
@@ -62,7 +60,7 @@ static t_token_type	read_operator(char const *s, int *i)
 		(*i)++;
 		return (TOKEN_PIPE);
 	}
-	if (s[*i] == '<')
+	else if (s[*i] == '<')
 	{
 		if (s[*i + 1] == '<')
 		{
@@ -72,7 +70,7 @@ static t_token_type	read_operator(char const *s, int *i)
 		(*i)++;
 		return (TOKEN_REDIR_IN);
 	}
-	if (s[*i] == '>')
+	else if (s[*i] == '>')
 	{
 		if (s[*i + 1] == '>')
 		{
@@ -82,13 +80,15 @@ static t_token_type	read_operator(char const *s, int *i)
 		(*i)++;
 		return (TOKEN_REDIR_OUT);
 	}
+	return (TOKEN_OK);
 }
 
+// also needs to free the tokens;
 t_token	*tokeneize(char const *s)
 {
-	int		i;
-	t_token	type;
-	t_token	*tokens;
+	int				i;
+	t_token_type	type;
+	t_token			*tokens;
 
 	tokens = NULL;
 	i = 0;
@@ -99,7 +99,7 @@ t_token	*tokeneize(char const *s)
 		else if (is_operator(s[i]))
 		{
 			type = read_operator(s, &i);
-			if (type == TOKEN_ERROR) // also needs to free the tokens;
+			if (type == TOKEN_ERROR)
 				return (NULL);
 			add_token(&tokens, NULL, type);
 		}
