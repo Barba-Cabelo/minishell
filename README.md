@@ -53,6 +53,14 @@ The allowed external functions are:
 |   tgetflag          |     tgetnum  |    tgetstr               |   tgoto            |     tputs           |                 |
 
 
+Draft Ownership Summary:
+|           Area            |    Owner     |          Notes           |
+| :------------------------ | :----------- | :----------------------- |
+|        echo = PATH        |  cjunger-    |                          |
+|  fork + execve + waitpid  |   mbehrle    |                          |
+|  lexer: tokenizer, quotes |  cjunger-    |                          |
+
+
 
 <!-- Bonus:
 Your program must implement:
