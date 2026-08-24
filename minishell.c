@@ -6,7 +6,7 @@
 /*   By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 17:11:47 by cjunger-          #+#    #+#             */
-/*   Updated: 2026/08/24 18:49:30 by cjunger-         ###   ########.fr       */
+/*   Updated: 2026/08/24 19:24:23 by cjunger-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,25 +20,32 @@
 // add_history allows you get your lines using up/down arrows
 // GNU History library - https://tiswww.case.edu/php/chet/readline/history.html
 
-int	main(int argc, char **argv)
+static void	ft_shell_loop(void)
 {
 	char	*line;
+	t_cmd	*cmd;
 
-	(void)argc;
-	(void)argv;
-	while (1)
+	line = readline("minishell$ ");
+	while (line)
 	{
-		line = readline("minishell$ ");
-		if (!line)
-		{
-			printf("exit\n");
-			break ;
-		}
 		if (*line)
 			add_history(line);
-		printf("%s\n", line);
+		cmd = ft_build_cmd(line);
+		if (cmd)
+		{
+			ft_execute_cmd(cmd);
+			free_cmd(cmd);
+		}
 		free(line);
+		line = readline("minishell$ ");
 	}
+}
+
+int	main(int argc, char **argv)
+{
+	(void)argc;
+	(void)argv;
+	ft_shell_loop();
 	rl_clear_history();
 	return (0);
 }
