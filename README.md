@@ -1,10 +1,5 @@
 *This project has been created as part of the 42 curriculum by mbehrle, cjunger- .*
 
-<!-- The very first line must be italicized and read: This project has been created as part
-of the 42 curriculum by <login1>[, <login2>[, <login3>[...]]]. 
-
-Your README must be written in English. -->
-
 # **MINISHELL = 42 Heilbronn, DE**
 
 ## **Decription**
