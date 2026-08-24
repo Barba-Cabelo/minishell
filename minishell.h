@@ -6,33 +6,11 @@
 /*   By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 17:11:59 by cjunger-          #+#    #+#             */
-/*   Updated: 2026/08/06 21:27:08 by cjunger-         ###   ########.fr       */
+/*   Updated: 2026/08/24 20:09:32 by cjunger-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
-
-typedef enum e_token_type
-{
-	TOKEN_WORD,
-	TOKEN_PIPE,
-	TOKEN_REDIR_IN,
-	TOKEN_REDIR_OUT,
-	TOKEN_HEREDOC,
-	TOKEN_APPEND,
-	TOKEN_AND,
-	TOKEN_OR,
-	TOKEN_PAREN_OPEN,
-	TOKEN_PAREN_CLOSE,
-	TOKEN_ERROR
-}					t_token_type;
-
-typedef struct s_token
-{
-	char			*value;
-	t_token_type	type;
-	struct s_token	*next;
-}					t_toke;
 
 #endif
