@@ -6,7 +6,7 @@
 /*   By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 17:11:59 by cjunger-          #+#    #+#             */
-/*   Updated: 2026/08/24 19:51:28 by cjunger-         ###   ########.fr       */
+/*   Updated: 2026/08/25 18:38:09 by cjunger-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,13 @@
 # include <readline/readline.h> // readline
 # include <stdio.h>             // readline, printf
 # include <stdlib.h>            // free, malloc
+# include <sys/types.h>
+# include <sys/wait.h>
 
 typedef struct s_cmd
 {
 	char	**argv;
+	char	**path;
 }			t_cmd;
 
 t_cmd		*ft_build_cmd(char *line);

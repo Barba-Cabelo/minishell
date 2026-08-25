@@ -6,7 +6,7 @@
 /*   By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/24 19:30:29 by cjunger-          #+#    #+#             */
-/*   Updated: 2026/08/24 19:43:07 by cjunger-         ###   ########.fr       */
+/*   Updated: 2026/08/25 18:42:10 by cjunger-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,6 @@ void	free_cmd(t_cmd *cmd)
 	if (!cmd)
 		return ;
 	free_split(cmd->argv);
+	free(cmd->path);
 	free(cmd);
 }
