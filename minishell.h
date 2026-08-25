@@ -13,4 +13,9 @@
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
+# include <stdio.h> // readline
+# include <stdlib.h>
+# include <readline/readline.h>  // readline
+# include <readline/history.h>  // readline
+
 #endif

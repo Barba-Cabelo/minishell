@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mbehrle <mbehrle@student.42.fr>            +#+  +:+       +#+         #
+#    By: cjunger- <cjunger-@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/07/22 17:07:14 by cjunger-          #+#    #+#              #
-#    Updated: 2026/07/25 11:15:57 by mbehrle          ###   ########.fr        #
+#    Updated: 2026/08/24 18:09:38 by cjunger-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,8 @@ SOURCES = 	minishell.c \
 
 OBJECTS = $(SOURCES:.c=.o)
 
-FLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror
+LDFLAGS = -lreadline
 CC = cc
 RM = rm -f
 
@@ -28,10 +29,10 @@ $(LIBFT_NAME):
 			$(MAKE) -C ./libft/ bonus
 
 $(NAME): $(OBJECTS)  $(LIBFT_NAME)
-		$(CC) $(FLAGS) $(OBJECTS) $(LIBFT_NAME) -o $(NAME)
+		$(CC) $(CFLAGS) $(OBJECTS) $(LDFLAGS) $(LIBFT_NAME) -o $(NAME)
 
 %.o: %.c minishell.h
-		$(CC) $(FLAGS) -I . -I./libft/ -c $< -o $@
+		$(CC) $(CFLAGS) -I . -I./libft/ -c $< -o $@
 
 clean:
 		$(MAKE) -C ./libft/ clean
