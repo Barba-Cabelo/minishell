@@ -31,4 +31,5 @@ and after finished something in 42 Heilbronn
 git push github master (or to the branch you want)
 ```
 
-Just re-starting the project
+testing notebook
+
