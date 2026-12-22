@@ -41,4 +41,7 @@ to save changes in new branch
 git push -u origin <branch_name>
 ```
 
-go to github and clueck on create Pull requests
+go to github and ceate a Pull request that will be tracking the changes done in the branch
+
+when the branch is finished, merge it into the master, ideally together with your team or with your team approval
+
