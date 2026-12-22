@@ -30,3 +30,15 @@ and after finished something in 42 Heilbronn
 ```bash
 git push github master (or to the branch you want)
 ```
+
+to create a new branch
+```bash
+git checkout -b <branch_name>
+```
+
+to save changes in new branch 
+```bash
+git push -u origin <branch_name>
+```
+
+go to github and clueck on create Pull requests
