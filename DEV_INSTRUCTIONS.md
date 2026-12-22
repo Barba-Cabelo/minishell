@@ -30,6 +30,3 @@ and after finished something in 42 Heilbronn
 ```bash
 git push github master (or to the branch you want)
 ```
-
-testing notebook
-
