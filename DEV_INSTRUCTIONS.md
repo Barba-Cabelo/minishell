@@ -31,5 +31,17 @@ and after finished something in 42 Heilbronn
 git push github master (or to the branch you want)
 ```
 
-testing notebook
+to create a new branch
+```bash
+git checkout -b <branch_name>
+```
+
+to save changes in new branch 
+```bash
+git push -u origin <branch_name>
+```
+
+go to github and ceate a Pull request that will be tracking the changes done in the branch
+
+when the branch is finished, merge it into the master, ideally together with your team or with your team approval
 

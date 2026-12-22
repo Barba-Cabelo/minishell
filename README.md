@@ -142,6 +142,21 @@ ARG="4 67 0"; ./minishell $ARG
     valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes -s ./minishell xxx
     ```
 
+## **Other**
+
+Bash Commands and Results
+
+|  Command in Bash    |     Result                                                  |     Description                          | 
+| :------------------ | :---------------------------------------------------------- | :--------------------------------------- | 
+|   echo '$HOME'      |     $HOME'                                                  | single quotes                            |
+|   echo "$HOME"      |   home/cjunger-                                             | double quotes                            |
+|   echo "'$USER'"    |   cjunger-                                                  | nested quotes                            |
+|   echo a"b c"d      |   ab cd                                                     | quotes inside a word                     |
+|   echo -nnnn hi     |   hicjunger-@3-F-2:~/Documents/42/my_proj/minishell_new$    | repeated -n                              |
+|   echo $NOPE end    |   end                                                       | unset variable = not existant in Shell   |
+|   ls nofile; echo $?|   ls: cannot access 'nofile': No such file or directory   2 | failed command
+
+
 ## **Resources**
 
 <!-- A “Resources” section listing classic references related to the topic (documen-
