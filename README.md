@@ -53,13 +53,16 @@ The allowed external functions are:
 |   tgetflag          |     tgetnum  |    tgetstr               |   tgoto            |     tputs           |                 |
 
 
-Draft Ownership Summary:
-|           Area            |    Owner     |          Notes           |
-| :------------------------ | :----------- | :----------------------- |
-|        echo = PATH        |  cjunger-    |                          |
-|  fork + execve + waitpid  |   mbehrle    |                          |
-|  lexer: tokenizer, quotes |  cjunger-    |                          |
-
+Built-in commands to be implemented in shell:
+|        Command                                 |         Notes                           |
+| :--------------------------------------------- | :-------------------------------------- |
+|  **echo** with option -n                       |                                         |
+|  **cd** with only a relative or absolute path  |                                         |
+|  **pwd** with no options                       |                                         |
+|  **export** with no options                    |                                         |
+|  **unset** with no options                     |                                         |
+|  **env** with no options or arguments          |                                         |
+|  **exit** with no options                      |                                         |
 
 
 <!-- Bonus:
@@ -144,18 +147,54 @@ ARG="4 67 0"; ./minishell $ARG
 
 ## **Other**
 
-Bash Commands and Results
+Bash Commands examples and Results
+run them in Bash, to check the version of Bash you can type: bash --version
 
-|  Command in Bash    |     Result                                                  |     Description                          | 
-| :------------------ | :---------------------------------------------------------- | :--------------------------------------- | 
-|   echo '$HOME'      |     $HOME'                                                  | single quotes                            |
-|   echo "$HOME"      |   home/cjunger-                                             | double quotes                            |
-|   echo "'$USER'"    |   cjunger-                                                  | nested quotes                            |
-|   echo a"b c"d      |   ab cd                                                     | quotes inside a word                     |
-|   echo -nnnn hi     |   hicjunger-@3-F-2:~/Documents/42/my_proj/minishell_new$    | repeated -n                              |
-|   echo $NOPE end    |   end                                                       | unset variable = not existant in Shell   |
-|   ls nofile; echo $?|   ls: cannot access 'nofile': No such file or directory   2 | failed command
-
+|  Command in Bash          |     Result                                                  |     Description                          | 
+| :------------------------ | :---------------------------------------------------------- | :--------------------------------------- | 
+|   echo '$HOME'            |   $HOME'                                                    | single quotes                            |
+|   echo "$HOME"            |   home/cjunger-                                             | double quotes                            |
+|   echo "'$USER'"          |   cjunger-                                                  | nested quotes                            |
+|   echo a"b c"d            |   ab cd                                                     | quotes inside a word                     |
+|   echo -nnnn hi           |   hicjunger-@3-F-2:~/Documents/42/my_proj/minishell_new$    | repeated -n                              |
+|   echo $NOPE end          |   end                                                       | unset variable = not existant in Shell   |
+|   echo hi > a > b         |   creates 2 files named a and b, and inside B is written hi | two outputs named a and b                |
+|   cd /tmp                 |                                                             | absolute path                            |
+|   cd ..                   |                                                             | relative path: parent folder             |
+|   cd dir/sub              |                                                             | relativ path: into a subfolder           |
+|   cd .                    |                                                             | stays where i am                         |
+|   cd nofile               |                                                             | error: No such file or directory, status |
+|   echo $NOPE end          |   end                                                       | unset variable = not existant in Shell   |
+|   ls nofile; echo $?      |   ls: cannot access 'nofile': No such file or directory; 2  | failed command                           |
+|   nocmd; echo $?          |   Command 'nocmd' not found ;127                            | command not found                        |
+|   /tmp; echo $?           |   bash: /tmp: Is a directory ;126                           | directory as a command                   |
+|   cat < b > c             |   cat reads input in b and writes in c, creates c           | read, write and create                   |
+|   ls c                    |   list a file named c                                       | list file with the c name                |
+|   cat < b > c; ls c       |   does cat then ls                                          | creates c and lists it                   |
+|   > d echo hi;  cat d     |                                                             | redirection first                        |
+|   ls |                    |                                                             | unfinished pipe (Ctrl-C)                 |
+|   | ls                    |                                                             | leading pipe                             |
+|   echo >                  |                                                             | missing filename                         |
+|   echo hi | cd /; pwd     |                                                             | cd in a pipe                             |
+|   cat << EOF              |                                                             |                                          |
+|   cat << "EOF"            |                                                             |                                          |
+|   pwd                     |                                                             |                                          |
+|   export A=1              |                                                             |                                          |
+|   export B="hello you"    |                                                             |                                          |
+|   export C=               |                                                             |                                          |
+|   export D                |                                                             |                                          |
+|   export A=2              |                                                             |                                          |
+|   export 1x=2             |                                                             |                                          |
+|   export                  |                                                             |                                          |
+|   unset A                 |                                                             |                                          |
+|   unset NOPE              |                                                             |                                          |
+|   env                     |                                                             |                                          |
+|   env | grep A=           |                                                             |                                          |
+|   exit                    |                                                             |                                          |
+|   exit 42                 |                                                             |                                          |
+|   exit abc                |                                                             |                                          |
+|   exit 300                |                                                             |                                          |
+|   exit 1 2                |                                                             |                                          |
 
 ## **Resources**
 
